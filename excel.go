@@ -2,10 +2,11 @@ package exportToExcel
 
 import (
 	"fmt"
-	"github.com/xuri/excelize/v2"
 	"log"
 	"os"
 	"path/filepath"
+
+	"github.com/xuri/excelize/v2"
 )
 
 type Excel struct {
@@ -89,6 +90,19 @@ func (e *Excel) Save() (err error) {
 	//generate directories
 	if err = os.MkdirAll(e.fileDir, os.ModePerm); err != nil {
 		return
+	}
+	// set column width for each sheet
+	for _, sheet := range e.sheets {
+		// column width
+		if sheet.autoResetColWidth {
+			if err = AutoResetCellWidth(sheet); err != nil {
+				return err
+			}
+		} else {
+			if err = SetFixedColWidth(sheet); err != nil {
+				return err
+			}
+		}
 	}
 	//delete Sheet 1
 	var hasSheet1 bool

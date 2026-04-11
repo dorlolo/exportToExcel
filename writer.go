@@ -140,11 +140,13 @@ func (s sliceWriter) WriteData(sheetObj *Sheet) error {
 	if err := sheetObj.file.SetCellStyle(sheetObj.SheetName(), GetCellCoord(sheetObj.firstEmptyRow+1, 1), GetCellCoord(sheetObj.rowNum, maxCol), dataStyleID); err != nil {
 		return err
 	}
+	// fixed: The column width setting is changed to the Save function in excel.go
 	// column width
-	if sheetObj.autoResetColWidth {
-		return AutoResetCellWidth(sheetObj)
-	}
-	return SetFixedColWidth(sheetObj)
+	//if sheetObj.autoResetColWidth {
+	//	return AutoResetCellWidth(sheetObj)
+	//}
+	//return SetFixedColWidth(sheetObj)
+	return nil
 }
 
 func (s sliceWriter) FieldSort(baseDataType any) []string {

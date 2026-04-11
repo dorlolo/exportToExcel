@@ -3,8 +3,9 @@ package exportToExcel
 import (
 	"errors"
 	"fmt"
-	"github.com/xuri/excelize/v2"
 	"reflect"
+
+	"github.com/xuri/excelize/v2"
 )
 
 // 获取excel的列索引
@@ -20,7 +21,6 @@ const (
 // AutoResetCellWidth
 // Automatically sets the cell width
 func AutoResetCellWidth(sheetObj *Sheet, setLimitWidth ...float64) error {
-	// 获取最大字符宽度
 	maxWidths := make(map[int]float64)
 	var sheetData = reflect.ValueOf(sheetObj.Data())
 	var rowLen = 1
@@ -32,6 +32,7 @@ func AutoResetCellWidth(sheetObj *Sheet, setLimitWidth ...float64) error {
 	if setLimitWidth != nil {
 		limitWidth = setLimitWidth[0]
 	}
+	// calculate max width for each column with sheet‘s data
 	for col := 1; col <= columnLen; col++ {
 		var maxWidth = sheetObj.minColWidth
 		if sheetObj.minColWidth == DisableLimitColWidth {
@@ -64,21 +65,21 @@ func AutoResetCellWidth(sheetObj *Sheet, setLimitWidth ...float64) error {
 // SetFixedColWidth sets all columns to a fixed width based on sheet's minColWidth
 // or the provided width parameter.
 func SetFixedColWidth(sheetObj *Sheet, width ...float64) error {
-    fixed := sheetObj.minColWidth
-    if width != nil {
-        fixed = width[0]
-    }
-    columnLen := len(sheetObj.Fields())
-    if columnLen == 0 {
-        columnLen = 1
-    }
-    for col := 1; col <= columnLen; col++ {
-        colChar := GetColumnIndex(col)
-        if err := sheetObj.file.SetColWidth(sheetObj.SheetName(), colChar, colChar, fixed+ComfortColWidth); err != nil {
-            return err
-        }
-    }
-    return nil
+	fixed := sheetObj.minColWidth
+	if width != nil {
+		fixed = width[0]
+	}
+	columnLen := len(sheetObj.Fields())
+	if columnLen == 0 {
+		columnLen = 1
+	}
+	for col := 1; col <= columnLen; col++ {
+		colChar := GetColumnIndex(col)
+		if err := sheetObj.file.SetColWidth(sheetObj.SheetName(), colChar, colChar, fixed+ComfortColWidth); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // GetCellCoord
