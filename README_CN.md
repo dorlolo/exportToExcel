@@ -133,7 +133,7 @@ ex := exportToExcel.NewExcel("./", "aa.xlsx")
 st:=ex.NewSheet("sheet1", ExDataTYpe{}, exportToExcel.OptionSetTitleStyle(func() *excelize.Style {
     //直接基于默认样式进行修改更方便
     newStyle := exportToExcel.DefaultDataStyle()
-	newStyle.Border[0].Color = "read"
+	newStyle.Border[0].Color = "red"
     return newStyle
 }))
 ```
